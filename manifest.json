@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Finder",
+  "description": "An extended Cmd-F",
+  "version": "0.2.0",
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page.js", "magnifying.png", "loading.gif"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "Finder",
+    "default_popup": "index.html",
+    "default_icon": "magnifying.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Find interesting elements on web pages",
+      "suggested_key": {
+        "default": "Ctrl+Shift+F",
+        "mac": "Command+Shift+F"
+      }
+    }
+  }
+}
